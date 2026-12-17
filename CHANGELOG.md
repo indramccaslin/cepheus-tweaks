@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.2.3-max (versionCode 10007)
+- **Auto DND jadi satu toggle** — dihapus pemilih level DND dari **Pengaturan**. Sekarang cukup toggle **Auto DND (Total silence)** di **Optimasi Game**; `DND_MODE` tetap `on` dan mode DND milik user dipulihkan saat keluar game.
+
 ## v1.2.2-max (versionCode 10006)
 - **CPU/GPU maksimal saat game** — `performance` + lock `scaling_min = scaling_max`, GPU di-lock ke `max_gpuclk` kernel (Mi 9 XTurbo: 810 MHz) dengan `min_pwrlevel=0` dan `force_clk=1`.
 - **Bypass charging dimatikan** — `GP_BYPASS_CHARGE=false` sebagai default build ini.

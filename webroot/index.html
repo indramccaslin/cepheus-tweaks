@@ -298,17 +298,6 @@
   </div>
 </div>
 
-<div class="card" id="dndcard">
-  <div class="cardhead" onclick="toggleDnd()">
-    <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10.5 21h3"/><path d="m3 3 18 18"/></svg> <span data-i18n="dndTitle"></span></h2>
-    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-  </div>
-  <div class="coll" id="dndbody">
-    <div class="hint" style="margin-top:10px" data-i18n="dndHint"></div>
-    <ul class="gl" id="dndlist"></ul>
-  </div>
-</div>
-
 <div class="card" id="setcard">
   <div class="cardhead" onclick="toggleSettings()">
     <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 8.9 19a1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 8.9a1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg> <span data-i18n="setTitle"></span></h2>
@@ -455,19 +444,9 @@ var T = {
   featBypass:{id:'Bypass Charging',en:'Bypass Charging'},
   featBypassDesc:{id:'Saat game sambil dicas, baterai tidak diisi sehingga HP lebih dingin.',
                   en:'While gaming on the charger the battery is not charged, keeping the phone cooler.'},
-  featDnd:{id:'Auto DND',en:'Auto DND'},
-  featDndDesc:{id:'Notifikasi dibungkam saat game, lalu mode DND sebelumnya dipulihkan saat keluar.',
-               en:'Silence notifications while gaming, then restore your previous DND mode on exit.'},
-  dndTitle:{id:'Level Auto DND',en:'Auto DND Level'},
-  dndHint:{id:'Pilih seberapa keras DND saat game. Mode DND milik Anda tetap dipulihkan saat keluar game.',
-           en:'Choose how strict DND is during games. Your own DND mode is always restored afterwards.'},
-  dndPriority:{id:'Prioritas saja',en:'Priority only'},
-  dndPriorityDesc:{id:'Panggilan & notifikasi penting tetap masuk (default).',en:'Calls and important notifications still come through (default).'},
-  dndAlarms:{id:'Alarm saja',en:'Alarms only'},
-  dndAlarmsDesc:{id:'Hanya alarm yang boleh berbunyi.',en:'Only alarms are allowed to sound.'},
-  dndSilent:{id:'Senyap total',en:'Total silence'},
-  dndSilentDesc:{id:'Semua notifikasi & panggilan dibungkam.',en:'All notifications and calls are silenced.'},
-  dndToast:{id:'Level DND disimpan, aktif saat game berikutnya',en:'DND level saved, active on the next game'},
+  featDnd:{id:'Auto DND (Total silence)',en:'Auto DND (Total silence)'},
+  featDndDesc:{id:'Satu toggle: senyap total saat game, lalu mode DND kamu dipulihkan saat keluar.',
+               en:'Single toggle: total silence while gaming, then your DND mode is restored on exit.'},
   featOnCount:{id:'aktif',en:'active'},
   systemTag:{id:'sistem',en:'system'},
   gameTitle:{id:'Daftar Game',en:'Game List'},
@@ -508,7 +487,7 @@ function applyI18n(){
   var p = document.querySelectorAll('[data-i18n-ph]');
   for (var j=0;j<p.length;j++){ p[j].placeholder = t(p[j].getAttribute('data-i18n-ph')); }
 }
-function refreshTexts(){ applyI18n(); setModeUI(); renderCpu(); renderGov(); renderFeatures(); renderGames(); renderQuick(); renderApps(); renderDnd(); renderLangs(); renderHero(); }
+function refreshTexts(){ applyI18n(); setModeUI(); renderCpu(); renderGov(); renderFeatures(); renderGames(); renderQuick(); renderApps(); renderLangs(); renderHero(); }
 
 /* ===================== state ===================== */
 var state = { games:[], apps:null, cpu:{}, gov:{}, govOpts:{cpu:[],gpu:[]}, features:{}, dndMode:'priority' };
@@ -541,33 +520,6 @@ function switchTab(tab, quiet){
   });
   lsSet(TAB_KEY, tab);
   if (!quiet && window.scrollTo) window.scrollTo({top:0, behavior:'smooth'});
-}
-
-/* ===================== pengaturan: level DND ===================== */
-function renderDnd(){
-  var ul = document.getElementById('dndlist'); if (!ul) return;
-  var opts = [
-    {v:'priority', name:t('dndPriority'), desc:t('dndPriorityDesc')},
-    {v:'alarms',   name:t('dndAlarms'),   desc:t('dndAlarmsDesc')},
-    {v:'on',       name:t('dndSilent'),   desc:t('dndSilentDesc')}
-  ];
-  ul.innerHTML = opts.map(function(o){
-    var s = (state.dndMode===o.v) ? ' sel' : '';
-    return '<li class="opt'+s+'" onclick="pickDnd(\''+o.v+'\')">'+
-      '<span class="r"></span><span class="b"><b>'+esc(o.name)+'</b><small>'+esc(o.desc)+'</small></span></li>';
-  }).join('');
-}
-function pickDnd(m){
-  if (['priority','alarms','on'].indexOf(m) < 0) return;
-  state.dndMode = m;
-  renderDnd();
-  confSetMany({DND_MODE:m}).then(function(){ return reloadWorker(); }).then(function(){ toast(t('dndToast')); });
-}
-function toggleDnd(){
-  var card = document.getElementById('dndcard'), body = document.getElementById('dndbody');
-  var open = card.classList.toggle('open');
-  if (body) body.classList.toggle('open', open);
-  lsSet('cg_dnd_open', open ? '1' : '0');
 }
 
 /* ===================== pengaturan: bahasa ===================== */
@@ -945,9 +897,7 @@ async function loadAll(){
   await loadGov();
   state.features = {};
   FEATURES.forEach(function(f){ state.features[f.key] = confGet(txt, f.key, f.dflt); });
-  state.dndMode = confGet(txt, 'DND_MODE', 'priority');
-  if (['priority','alarms','on'].indexOf(state.dndMode) < 0) state.dndMode = 'priority';
-  setModeUI(); renderCpu(); renderGov(); renderFeatures(); renderDnd(); renderLangs(); renderHero();
+  setModeUI(); renderCpu(); renderGov(); renderFeatures(); renderLangs(); renderHero();
 }
 async function boot(){
   applyI18n();
@@ -961,7 +911,6 @@ async function boot(){
   if (lsGet('cg_set_open')==='1'){ document.getElementById('setcard').classList.add('open'); document.getElementById('setbody').classList.add('open'); }
   if (lsGet('cg_gov_open')==='1'){ document.getElementById('govcard').classList.add('open'); document.getElementById('govbody').classList.add('open'); }
   if (lsGet('cg_boost_open')==='1'){ document.getElementById('boostcard').classList.add('open'); document.getElementById('boostbody').classList.add('open'); }
-  if (lsGet('cg_dnd_open')==='1'){ document.getElementById('dndcard').classList.add('open'); document.getElementById('dndbody').classList.add('open'); }
   await loadAll();
   switchTab(lsGet(TAB_KEY) || 'home', true);
 }

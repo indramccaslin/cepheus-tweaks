@@ -1,6 +1,6 @@
 id=cepheus-tweaks
 name=Cepheus Tweaks
 author=GANÉS
-version=v1.2.2-max
-versionCode=10006
-description=⚡ Mi 9 (cepheus): CPU/GPU max saat game, bypass charging OFF, toggle Thermal Game & LMH Trip di WebUI.
+version=v1.2.3-max
+versionCode=10007
+description=⚡ Mi 9 (cepheus): CPU/GPU max saat game, bypass charging OFF, DND toggle di Optimasi Game.
