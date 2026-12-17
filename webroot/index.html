@@ -446,6 +446,12 @@ var T = {
   featThermal:{id:'Thermal Unlock',en:'Thermal Unlock'},
   featThermalDesc:{id:'Hentikan thermal daemon userspace selama game; proteksi darurat kernel tetap aktif.',
                    en:'Pause userspace thermal daemons while gaming; kernel emergency protection stays active.'},
+  featThermalGame:{id:'Thermal Game',en:'Thermal Game'},
+  featThermalGameDesc:{id:'Naikkan ambang throttle zona step saat game (GPU 95°C, CPU 115°C).',
+                       en:'Raise step-zone thermal trip points while gaming (GPU 95°C, CPU 115°C).'},
+  featLmhTrip:{id:'LMH Trip',en:'LMH Trip'},
+  featLmhTripDesc:{id:'Tunda throttle hardware LMH ke 95°C saat game (OFF = biarkan stok 85°C).',
+                   en:'Delay LMH hardware throttle to 95°C while gaming (OFF = keep stock 85°C).'},
   featBypass:{id:'Bypass Charging',en:'Bypass Charging'},
   featBypassDesc:{id:'Saat game sambil dicas, baterai tidak diisi sehingga HP lebih dingin.',
                   en:'While gaming on the charger the battery is not charged, keeping the phone cooler.'},
@@ -774,28 +780,35 @@ var FEATURES = [
   {key:'DDR_BOOST', dflt:'true', icon:'ddr', titleKey:'featDdr', descKey:'featDdrDesc'},
   {key:'GPU_GAME_LOCK', dflt:'true', icon:'gpu', titleKey:'featGpu', descKey:'featGpuDesc'},
   {key:'THERMAL_UNLOCK', dflt:'true', icon:'thermal', titleKey:'featThermal', descKey:'featThermalDesc'},
-  {key:'GP_BYPASS_CHARGE', dflt:'true', icon:'plug', titleKey:'featBypass', descKey:'featBypassDesc'},
+  {key:'THERMAL_GAME', dflt:'true', icon:'thermal', onValue:'true', offValue:'false', titleKey:'featThermalGame', descKey:'featThermalGameDesc'},
+  {key:'LMH_TRIP_GAME', dflt:'95000', icon:'chip', onValue:'95000', offValue:'0', titleKey:'featLmhTrip', descKey:'featLmhTripDesc'},
+  {key:'GP_BYPASS_CHARGE', dflt:'false', icon:'plug', titleKey:'featBypass', descKey:'featBypassDesc'},
   {key:'GP_DND', dflt:'true', icon:'dnd', titleKey:'featDnd', descKey:'featDndDesc'}
 ];
-function featOn(k){ return String(state.features[k])==='true'; }
+function featOn(f){
+  var k = (typeof f === 'string') ? f : f.key;
+  var v = String(state.features[k]);
+  if (typeof f === 'object' && f.onValue) return v === f.onValue;
+  return v === 'true';
+}
 function renderFeatures(){
   var host = document.getElementById('featlist'); if (!host) return;
   host.innerHTML = FEATURES.map(function(f){
-    var on = featOn(f.key);
+    var on = featOn(f);
     return '<button type="button" class="feat'+(on?' on':'')+'" onclick="toggleFeature(\''+f.key+'\')">'+
       '<span class="fic">'+(IC[f.icon]||IC.chip)+'</span>'+
       '<span class="fb"><b>'+esc(t(f.titleKey))+'</b><small>'+esc(t(f.descKey))+'</small></span>'+
       '<span class="switch'+(on?' on':'')+'"></span></button>';
   }).join('');
   var c = document.getElementById('boostcount');
-  if (c) c.textContent = FEATURES.filter(function(f){ return featOn(f.key); }).length + '/' + FEATURES.length;
+  if (c) c.textContent = FEATURES.filter(function(f){ return featOn(f); }).length + '/' + FEATURES.length;
   renderHero();
 }
 function toggleFeature(key){
   var f = null;
   for (var i=0;i<FEATURES.length;i++){ if (FEATURES[i].key===key){ f=FEATURES[i]; break; } }
   if (!f) return;
-  state.features[key] = featOn(key) ? 'false' : 'true';
+  state.features[key] = featOn(f) ? (f.offValue || 'false') : (f.onValue || 'true');
   renderFeatures();
   var pairs = {}; pairs[key] = state.features[key];
   confSetMany(pairs).then(function(){ return reloadWorker(); });

@@ -70,10 +70,12 @@ Everything lives in `/data/adb/modules/cepheus-tweaks/tweak.conf` (also editable
 | `CPU_LOCK_MAX` | `true` | Pin `scaling_min = scaling_max = max` during games |
 | `GPU_GAME_PWRLEVEL` | `0` | GPU power level during games (`0` = max clock) |
 | `GPU_GAME_GOV` | `performance` | GPU governor during games |
-| `GPU_GAME_LOCK` | `true` | Lock GPU at 770 MHz during games |
+| `GPU_GAME_LOCK` | `true` | Lock GPU at kernel `max_gpuclk` (810 MHz on XTurbo) during games |
 | `GPU_FORCE_CLK` / `GPU_IDLE_TIMER` | `1` / `200` | Hold the max rail / idle timer |
 | `THERMAL_UNLOCK` | `true` | Stop userspace thermal daemons during games |
-| `GP_BYPASS_CHARGE` | `true` | Bypass charging during games |
+| `THERMAL_GAME` | `true` | WebUI toggle: raise step-zone thermal trips while gaming |
+| `LMH_TRIP_GAME` | `95000` | WebUI toggle: ON=95°C, OFF=0 (keep stock 85°C) |
+| `GP_BYPASS_CHARGE` | `false` | Bypass charging during games (off in this build) |
 | `TOUCH_BOOST` | `true` | Disable grip suppression during games |
 | `NET_GAME_BOOST` | `true` | Extra TCP latency tuning during games |
 | `NET_NOTSOL_LOWAT` / `NET_BUSY_POLL` / `NET_BUSY_READ` | `16384` / `50` / `50` | Network boost values |

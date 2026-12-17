@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.2.2-max (versionCode 10006)
+- **CPU/GPU maksimal saat game** — `performance` + lock `scaling_min = scaling_max`, GPU di-lock ke `max_gpuclk` kernel (Mi 9 XTurbo: 810 MHz) dengan `min_pwrlevel=0` dan `force_clk=1`.
+- **Bypass charging dimatikan** — `GP_BYPASS_CHARGE=false` sebagai default build ini.
+- **Toggle WebUI baru** — **Thermal Game** (`THERMAL_GAME`) dan **LMH Trip** (`LMH_TRIP_GAME`: ON=95000, OFF=0) di **Optimasi Game**; total sekarang 9 toggle.
+- **Auto DND** — `DND_MODE=on` (total silence) dipertahankan sesuai konfigurasi perangkat.
+- Catatan: build ini ditujukan untuk HyperOS 4 + kernel XTurbo di cepheus.
+
 ## v1.2.1 (versionCode 10005)
 - **Perbaikan restore DND** — DND hanya dipulihkan bila modul yang menyalakannya (flag `.dnd_active`). Perubahan DND manual di luar game tidak akan ditimpa saat reload atau restart worker.
 
